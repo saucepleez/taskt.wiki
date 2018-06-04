@@ -3,28 +3,28 @@ Namespaces and Descriptions
 
 | Namespace  | Description |
 | ------------- | ------------- |
-|sharpRPA.Core | Manages Automation Commands and underlying core scripting components |
-|sharpRPA.UI | Manages UI Forms and UI controls/classes |
+|taskt.Core | Manages Automation Commands and underlying core scripting components |
+|taskt.UI | Manages UI Forms and UI controls/classes |
 
-| sharpRPA.Core | |
+| taskt.Core | |
 | ------------- | ------------- |
-|sharpRPA.Core.AutomationCommands | Contains the automation command definitions |
-|sharpRPA.Core.AutomationCommands.Attributes.ClassAttributes | Contains the definitions for Class Attributes |
-|sharpRPA.Core.AutomationCommands.Attributes.PropertyAttributes | Contains the definitions for Property Attributes |
-|sharpRPA.Core.Script | Contains classes and methods for serializing/deserializing scripts |
+|taskt.Core.AutomationCommands | Contains the automation command definitions |
+|taskt.Core.AutomationCommands.Attributes.ClassAttributes | Contains the definitions for Class Attributes |
+|taskt.Core.AutomationCommands.Attributes.PropertyAttributes | Contains the definitions for Property Attributes |
+|taskt.Core.Script | Contains classes and methods for serializing/deserializing scripts |
 
-| sharpRPA.UI | |
+| taskt.UI | |
 | ------------- | ------------- |
-| sharpRPA.UI.CustomControls | Contains definitions for custom controls used by the application (needs refactoring)
-| sharpRPA.UI.Forms | Contains definitions for the main application forms
-| sharpRPA.UI.Forms.Supplemental | Contains definitions for the supplemental application forms
+| taskt.UI.CustomControls | Contains definitions for custom controls used by the application (needs refactoring)
+| taskt.UI.Forms | Contains definitions for the main application forms
+| taskt.UI.Forms.Supplemental | Contains definitions for the supplemental application forms
 
 
 ***
 
 
 ### Automation Commands
-This project uses reflection in order to display and run the commands.  Each Automation Command is a class within the `sharpRPA.Core.AutomationCommands` namespace which contains the required properties and encapsulated code that the application uses to execute the command.  Each Automation Command inherits from an abstract base class for consistency.
+This project uses reflection in order to display and run the commands.  Each Automation Command is a class within the `taskt.Core.AutomationCommands` namespace which contains the required properties and encapsulated code that the application uses to execute the command.  Each Automation Command inherits from an abstract base class for consistency.
 
 Base Class:
 ```csharp
@@ -102,7 +102,7 @@ Inherited and Implemented Automation Command:
     }
 ```
 
-When the main form loads, the application will query the `sharpRPA.Core.AutomationCommands` namespace for all commands that are enabled (`this.CommandEnabled = true`).  Enabled commands will then be displayed and allowed to be used for configuration by users.  Adding a command calls the `frmCommandEditor` form, which will attempt to locate any parameters (properties starting with 'v_') from the selected command class. Any parameters found on the class are automatically generated on the UI so the user may provide inputs which bind back to an instance of that class and ultimately get saved as an XML.
+When the main form loads, the application will query the `taskt.Core.AutomationCommands` namespace for all commands that are enabled (`this.CommandEnabled = true`).  Enabled commands will then be displayed and allowed to be used for configuration by users.  Adding a command calls the `frmCommandEditor` form, which will attempt to locate any parameters (properties starting with 'v_') from the selected command class. Any parameters found on the class are automatically generated on the UI so the user may provide inputs which bind back to an instance of that class and ultimately get saved as an XML.
 
 By default, properties generate a textbox that the user supplies input into:
 
@@ -123,9 +123,7 @@ Additionally, UI selection options can be specified on the property, which will 
 ```
 Complex data types (like DataTable) are overridden and managed by the Command Builder form based on parameter name (as well as any other functions like adding event handlers to the generated components or changing the default properties of the components being generated).  This is something that is slated to be refactored - the parameter generation process should be fully implemented and encapsulated within the class. 
 
-Once a user makes a series of selections and configurations and saves, the commands are generated into an XML which is deserialized, interpreted, and executed against the given parameters.  A sample process that opens notepad, enters some text, and closes the window would look like:
-
-![Sample Process Image](https://i.imgur.com/uXT78i8.png)
+Once a user makes a series of selections and configurations and saves, the commands are generated into an XML which is deserialized, interpreted, and executed against the given parameters.
 
 The underlying XML that generates looks like:
 
@@ -148,5 +146,5 @@ The underlying XML that generates looks like:
   </Commands>
   <Variables />
 </Script>
-
+```
 
