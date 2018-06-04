@@ -24,4 +24,4 @@ The action bar contains the most common application-level actions.
 
 | Additional | Description |
 | ------------- | ------------- |
-| Search  | Allows the user to search through all visible commands for keywords or other identifiers. |
+| Search  | Allows the user to search through all visible commands for keywords or other identifiers.  The magnifying class allows the user to go to the next item for multiple items. |
