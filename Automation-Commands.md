@@ -42,6 +42,7 @@ The automation commands are grouped together by parent category.  You can view t
 | Add Code Comment | Adds and displays an in-line user-specified comment | You want to add explanation to your script commands - great for making notes or call outs in your script |
 | Show Message | Displays a message on-screen and optionally closes after a specified interval| You want to display a message to the user or debug a value |
 | Send SMTP Email | Sends an email using specified SMTP settings| You want to send an email from the automation script |
+| Sequence Command | Creates a new command that appears as a single item but lets you embed multiple commands within it by double-clicking the command.  Used by the screen recorder to group commands as requested by the user (mouse moves or all). | You want to create multiple commands but do not want them to crowd the main screen. |
 
 ## Window Commands
 #### This group uses native Windows32 API to achieve automation and performs simple actions on existing windows.  The engine will first attempt to locate the window as exactly named.  If the window is not found, then it will look through the current processes running to see if any of those main windows contain the text specified by the user.
