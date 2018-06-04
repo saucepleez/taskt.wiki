@@ -1,3 +1,7 @@
+# Automation Commands
+
+![Automation Commands](https://i.imgur.com/ZEy5wSc.png)
+
 The automation commands are grouped together by parent category.  You can view the commands available for each category by clicking the name or scrolling down to the appropriate section.
 
 ### Automation Categories
@@ -78,12 +82,19 @@ The automation commands are grouped together by parent category.  You can view t
 | Click UI Item | Clicks an item in a thick application window | You want to click an item on-screen in a more dynamic way than a simple location.  Note that the window must exist and be rendered on screen for this command to work.|
 | Get UI Item | Gets text of an item in a thick application window | You want to get text from an application on screen |
 
+## Database Commands
+#### This command group handles querying and database interactions.
+| Command Name | Description | When To Use |
+| ------------- | ------------- | ------------- |
+| Run Query | Allows the user to run a query on a database | You want to get data out of a database and iterate over it using the loop command. |
 ## Loop Commands
 #### This group handles specified iterations.
 | Command Name | Description | When To Use |
 | ------------- | ------------- | ------------- |
-| Begin Loop | Signifies the start of a repeating loop and specifies the number of times to iterate | You want to perform an action (or many actions) many times|
-| End Loop | Signifies the exit point of a repeating loop | You want to signify the end-point of the **Begin Loop** command|
+| Loop Number Of Times | Signifies the start of a repeating loop and specifies the number of times to iterate | You want to perform an action (or many actions) many times|
+| Loop List | Signifies the start of a repeating loop and specifies a list variable to iterate over.  Currently, string split generates a list. | You want to loop over each item in a list variable generated from the split string command. |
+| Loop Excel Dataset | Allows iteration over an Excel Dataset | You want to loop over multiple Excel Cells. |
+| End Loop | Signifies the exit point of a repeating loop | You want to signify the end-point of a loop command|
 
 ## Excel Commands
 #### This group handles automation for Excel and features the ability to perform operations like getting cell data, setting cell data, managing workbooks, and running macros.  Note Excel must be installed, licensed, and available for these commands to work.
