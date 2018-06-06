@@ -1,5 +1,5 @@
 # Screen Recorder
-![Screen Recorder](https://i.imgur.com/N56K0yL.png)
+![Screen Recorder](https://i.imgur.com/cs0XtCy.png)
 
 The screen recorder allows you to automatically 'record' actions and play them back. While recording, you may press the 'END' key to signal that you wish to stop recording.
 
@@ -26,7 +26,8 @@ Note, the screen recorder currently does not account for any scale settings othe
 After you have finished recording, taskt will generate the commands into the main command builder or as multiple commands under a single sequence depending on the recording options that were selected.
 
 If 'Group All Into Sequence' Recording option is selected, all generated commands will be put into a new Sequence.
-![grouped recording](https://i.imgur.com/Iji7bqm.png)
+![grouped recording](https://i.imgur.com/G6Ukdjj.png)
+
 _you can edit the underlying commands within the sequence by double-clicking the sequence command._
 
 ### Note:
