@@ -1,6 +1,6 @@
 # Automation Commands
 
-![Automation Commands](https://i.imgur.com/ZEy5wSc.png)
+![Automation Commands](https://i.imgur.com/K71BPTg.png)
 
 The automation commands are grouped together by parent category.  You can view the commands available for each category by clicking the name or scrolling down to the appropriate section.
 
