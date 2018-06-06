@@ -1,5 +1,5 @@
 # Screen Recorder
-![Screen Recorder](https://i.imgur.com/cs0XtCy.png)
+![Screen Recorder](https://i.imgur.com/0K9NTLG.png)
 
 The screen recorder allows you to automatically 'record' actions and play them back. While recording, you may press the 'END' key to signal that you wish to stop recording.
 
