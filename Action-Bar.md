@@ -1,5 +1,5 @@
 # Action Bar
-![Action Bar](https://i.imgur.com/8jx5s3K.png)
+![Action Bar](https://i.imgur.com/AMeJ9sj.png)
 
 The action bar contains the most common application-level actions.
 
