@@ -38,7 +38,7 @@ The automation commands are grouped together by parent category.  You can view t
 | Element Action | Performs actions on web page elements| You want to manipulate or scrape data from a web page|
 
 ## Misc Commands
-#### This group represents commands with miscellaneous functionality.  Generally helpful utility commands including error handling, pausing, commenting, message boxes, screenshots and SMTP functionality.
+#### This group represents commands with miscellaneous functionality.  Generally helpful utility commands including error handling, pausing, commenting, message boxes, screenshots, and SMTP functionality.
 | Command Name | Description | When To Use |
 | ------------- | ------------- | ------------- |
 | Pause Script | Pauses the executing script for a specified interval | You want to pause the script for a determined amount of time - you need to wait some time for something to load or want to slow the process down|
