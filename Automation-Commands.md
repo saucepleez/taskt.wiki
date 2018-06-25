@@ -21,6 +21,10 @@ The automation commands are grouped together by parent category.  You can view t
 | [If Commands](#if-commands)   | Contains commands for testing and evaluating conditions |
 | [Image Commands](#image-commands)   | Contains commands for imaging automation |
 | [WebAPI Commands](#webapi-commands)   | Contains commands for retrieving web pages without needing UI automation |
+| [Task Commands](#task-commands)   | Contains commands for starting and stopping tasks |
+| [Text File Commands](#text-file-commands)   | Contains commands for retrieving web pages without needing UI automation |
+| [File Operation Commands](#file-operation-commands)   | Contains commands for retrieving web pages without needing UI automation |
+
 ## Web Browser Commands
 #### This group uses Selenium to achieve automation.  A Web Browser Session (Chrome) is created and tracked by the instance name - subsequent calls should refer to the same instance name created in the initial **Create Browser** command. In addition to standard browser functionality (navigation, refresh, etc.) you may choose to manipulate web pages through the **Element Action** command. You can search for elements by XPath, Name, Class Name, and more. The **Element Action** command can work with web page elements - getting text, setting text, waiting for elements to exist, invoking clicks on elements and pulling back standard DOM (document object model) properties.  
 | Command Name | Description | When To Use |
@@ -139,3 +143,25 @@ The automation commands are grouped together by parent category.  You can view t
 | ------------- | ------------- | ------------- |
 | HTTP Request | Makes a HTTP Web Request to the specified URL.  The page source is retrieved and applied to a user-defined variable | You want to get the source of a web page for parsing |
 | HTTP Result Query | Allows parsing of a successful HTTP Request by specifying XPath as a filter. | You want to parse the XPath of the HTTP Request result to get data |
+
+## Task Commands
+#### This group enables the ability to stop the current task or run other task files
+| Command Name | Description | When To Use |
+| ------------- | ------------- | ------------- |
+| Stop Current Task | Ends execution of the current task | You want to stop the current task |
+| Run Task | Runs another task file | You want to run commands in another task file |
+
+## Text File Commands
+#### This group enables editing and processing text files
+| Command Name | Description | When To Use |
+| ------------- | ------------- | ------------- |
+| Write To File | Writes data to the selected file | You want to log data or add data to a text file |
+| Read Text File | Reads the contents of a text file into a variable | You want to read text file data |
+
+## File Operation Commands
+#### This group allows manipulation of physical files
+| Command Name | Description | When To Use |
+| ------------- | ------------- | ------------- |
+| Move/Copy File | Moves or Copies a file to a specified file path | You want to move or copy files |
+| Delete File | Deletes a file | You want to remove or delete a file |
+| Rename File | Renames a file | You want to rename a file |
