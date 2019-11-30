@@ -1,5 +1,3 @@
-Welcome to the taskt wiki!
-
-# This Wiki is soon to be deprecated!
+# taskt
 
 ## [Click here to access the new taskt wiki.](https://wiki.taskt.net/)
