@@ -25,11 +25,12 @@ From the Script Builder screen, select **Options** > **Settings**.  From the Set
 The status label will update once taskt is listening.  The client will note the internal IP address and port number.  You will need to execute against that IP and port number.  Logs will also be generated in the Root/Logs folder.  You may need to restart the client for these settings to take effect.
 
 ## Supported API Methods
-| API Endpoint| Description | Parameters |
-| --- | --- | --- |
-| `/ExecuteScript` | Enables an external client to run script data or indicate a script to be executed | wsd |
-| `/EngineStatus` | Returns a value whether the engine is currently executing or not | sd |
-| `/RestartTaskt` | Immediately restart the taskt client | sd |
+| API Endpoint| Description |
+| --- | --- |
+| `/ExecuteScript` | Enables an external client to run script data or indicate a script to be executed |
+| `/AwaitScript` | Similar to Execute Script but API will not return until the script has finished |
+| `/EngineStatus` | Returns a value whether the engine is currently executing or not |
+| `/RestartTaskt` | Immediately restart the taskt client |
 
 
 ## Calling API From taskt
@@ -175,6 +176,32 @@ Accept: */*
 Cache-Control: no-cache
 Postman-Token: 0c2b7578-ca48-43f9-8468-9ba6f42ef84e,11f9703e-457d-4194-aae7-4d1fbf026be6
 Host: 192.168.86.200:19312
+Accept-Encoding: gzip, deflate
+Content-Length: 0
+Connection: keep-alive
+cache-control: no-cache
+```
+### Await Script API Sample
+
+This API functions the exact same as Execute Script API, however, it will not return a result until the script has finished (Success or Error).  This API should be used synchronously as there is no queue support yet.  You can return a custom value back to the calling client by setting variable `taskt.Result` before the script has finished executing. If you decide not the set the `taskt.Result` variable, the client will return `Successfully Completed Script` as the default response.
+
+Configuring Custom Response
+![https://i.imgur.com/DHvH5aV.png](https://i.imgur.com/DHvH5aV.png)
+
+API Returning Sample Response
+![https://i.imgur.com/UgprjWd.png](https://i.imgur.com/UgprjWd.png)
+
+```
+POST /AwaitScript HTTP/1.1
+Host: 192.168.86.200:19312
+Content-Type: text/plain
+AuthKey: e52cdb2d-7c4c-4ae3-a231-55ce1638acc2
+ScriptData: PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxTY3JpcHQgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIgeG1sbnM6eHNkPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYSI+DQogIDxDb21tYW5kcz4NCiAgICA8U2NyaXB0QWN0aW9uPg0KICAgICAgPFNjcmlwdENvbW1hbmQgeHNpOnR5cGU9Ik1lc3NhZ2VCb3hDb21tYW5kIiBDb21tYW5kSUQ9IjNjZWY4N2JlLTI3MWMtNDdiNy04ZDU2LTQzMzk4NjZmNjk4YSIgQ29tbWFuZE5hbWU9Ik1lc3NhZ2VCb3hDb21tYW5kIiBJc0NvbW1lbnRlZD0iZmFsc2UiIFNlbGVjdGlvbk5hbWU9IlNob3cgTWVzc2FnZSIgRGVmYXVsdFBhdXNlPSIwIiBMaW5lTnVtYmVyPSIxIiBQYXVzZUJlZm9yZUV4ZXVjdXRpb249ImZhbHNlIiBDb21tYW5kRW5hYmxlZD0idHJ1ZSIgdl9NZXNzYWdlPSJUZXN0aW5nIEF3YWl0ISIgdl9BdXRvQ2xvc2VBZnRlcj0iMCIgLz4NCiAgICA8L1NjcmlwdEFjdGlvbj4NCiAgICA8U2NyaXB0QWN0aW9uPg0KICAgICAgPFNjcmlwdENvbW1hbmQgeHNpOnR5cGU9IlZhcmlhYmxlQ29tbWFuZCIgQ29tbWFuZElEPSIzNTc4ZDQ3Mi05ZmRkLTQ5MTMtYTkxNi0zZGJjYjUwMzhjY2MiIENvbW1hbmROYW1lPSJWYXJpYWJsZUNvbW1hbmQiIElzQ29tbWVudGVkPSJmYWxzZSIgU2VsZWN0aW9uTmFtZT0iU2V0IFZhcmlhYmxlIiBEZWZhdWx0UGF1c2U9IjAiIExpbmVOdW1iZXI9IjIiIFBhdXNlQmVmb3JlRXhldWN1dGlvbj0iZmFsc2UiIENvbW1hbmRFbmFibGVkPSJ0cnVlIiB2X3VzZXJWYXJpYWJsZU5hbWU9InRhc2t0LlJlc3VsdCIgdl9JbnB1dD0iV29vIGhvbyB0aGlzIGlzIG15IHJlc3VsdCIgLz4NCiAgICA8L1NjcmlwdEFjdGlvbj4NCiAgPC9Db21tYW5kcz4NCiAgPFZhcmlhYmxlcyAvPg0KPC9TY3JpcHQ+
+User-Agent: PostmanRuntime/7.20.1
+Accept: */*
+Cache-Control: no-cache
+Postman-Token: 8bf7ec94-4eac-4515-a64e-3a194e980407,a89548b3-5bc2-444c-b751-f6c16ce30240
+Host: localhost:19312
 Accept-Encoding: gzip, deflate
 Content-Length: 0
 Connection: keep-alive
