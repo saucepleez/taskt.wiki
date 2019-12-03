@@ -29,6 +29,7 @@ The status label will update once taskt is listening.  The client will note the 
 | --- | --- |
 | `/ExecuteScript` | Enables an external client to run script data or indicate a script to be executed |
 | `/AwaitScript` | Similar to Execute Script but API will not return until the script has finished |
+| `/ExecuteCommand` | Similar to Execute Script but for executing a single command (JSON) |
 | `/EngineStatus` | Returns a value whether the engine is currently executing or not |
 | `/RestartTaskt` | Immediately restart the taskt client |
 
@@ -207,6 +208,30 @@ Content-Length: 0
 Connection: keep-alive
 cache-control: no-cache
 ```
+
+### Execute Command API Sample
+
+This API enables you to execute an individual command remotely instead of an entire script.  To get the JSON of the command, you can right-click any command in the builder and select "View Code".  Note you can pass the JSON as a single string or in Base64 format.  This API supports only executing a single command at a time.  If you require multiple commands, consider calling this API multiple times or simply passing a script to the `ExecuteScript` API.
+
+![https://i.imgur.com/8m34lWd.png](https://i.imgur.com/8m34lWd.png)
+
+```
+POST /ExecuteCommand HTTP/1.1
+Host: Localhost:19312
+Content-Type: text/plain
+AuthKey: e52cdb2d-7c4c-4ae3-a231-55ce1638acc2
+CommandData: {"$type":"taskt.Core.Automation.Commands.MessageBoxCommand, taskt","v_Message":"{vres}","v_AutoCloseAfter":0,"CommandID":"40aae430-f6bc-4d04-861c-4f6f03dd0601","CommandName":"MessageBoxCommand","IsCommented":false,"SelectionName":"Show Message","DefaultPause":0,"LineNumber":2,"PauseBeforeExeucution":false,"DisplayForeColor":"SteelBlue","v_Comment":null,"CommandEnabled":true,"CustomRendering":true}
+User-Agent: PostmanRuntime/7.20.1
+Accept: */*
+Cache-Control: no-cache
+Postman-Token: 4e8930bd-90f9-4c8d-8351-093226620488,3c260e1c-a6f0-4efd-83b3-c019996fdff6
+Host: localhost:19312
+Accept-Encoding: gzip, deflate
+Content-Length: 0
+Connection: keep-alive
+cache-control: no-cache
+```
+
 
 
 
